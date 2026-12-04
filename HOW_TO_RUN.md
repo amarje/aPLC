@@ -1,17 +1,13 @@
 # How to run the protein–ligand contact analysis
 
 A step-by-step guide to running the scripts. For what the numbers *mean* (metric
-definitions, the fused score, cutoff weighting, caveats) see `README.md` or
-`Methods_protein_ligand_contacts.docx`.
+definitions, the fused score, cutoff weighting, caveats) see `README.md`.
 
 ```
 residue_ligand_contacts.py           one MD trajectory          ->  <name>.npz
 residue_ligand_contacts_docking.py   receptor + N docked poses  ->  <name>.npz   (same layout)
 compare_contacts.py                  two .npz files             ->  comparison_summary.txt + scores
 ```
-
-Commands are PowerShell; the backtick `` ` `` is the line-continuation character (use
-`\` in bash).
 
 ---
 
@@ -61,19 +57,9 @@ RMSD. Omitting the flag makes the script ask interactively. (Contacts are comput
 from the raw coordinates either way, so this answer never changes a contact number.)
 
 ```powershell
-python residue_ligand_contacts.py `
-    -s prot_ligA.tpr -f prot_ligA.xtc `
-    -l A `
-    --protein-aligned no `
-    --rmsd-ref-frame 0 `
-    -o ligA_out --name ligA
+python residue_ligand_contacts.py -s prot_ligA.tpr -f prot_ligA.xtc -l A --protein-aligned no --rmsd-ref-frame 0 -o ligA_out --name ligA
 
-python residue_ligand_contacts.py `
-    -s prot_ligB.tpr -f prot_ligB.xtc `
-    -l B `
-    --protein-aligned no `
-    --rmsd-ref-frame 0 `
-    -o ligB_out --name ligB
+python residue_ligand_contacts.py -s prot_ligB.tpr -f prot_ligB.xtc -l B --protein-aligned no --rmsd-ref-frame 0 -o ligB_out --name ligB
 ```
 
 Each run writes two files:
@@ -226,7 +212,7 @@ All of these re-run in seconds, because no trajectory is read again:
 
 ---
 
-## Alternative producer: docking poses instead of a trajectory
+## Evaluating docking poses instead of a trajectory
 
 `residue_ligand_contacts_docking.py` replaces Step 2 when your input is docking output:
 one receptor `.pdb` plus one `.pdb` per docked pose of the **same** ligand. Each pose
